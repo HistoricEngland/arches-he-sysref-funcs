@@ -1,18 +1,20 @@
 
 services:
-    archeshesysreffuncs:
-      container_name: archeshesysreffuncs
-      image: he/arches_he_sysref_funcs:dev_build
+    arches-he-sysref-funcs-99694:
+      container_name: arches-he-sysref-funcs-99694
+      image: he/arches_he_sysref_funcs-99694:dev_build
       build:
         args:
           - "PROJ_NAME=arches_he_sysref_funcs"
-          - "DOCKER_PATH=./arches_he_sysref_funcs/.ac_arches_he_sysref_funcs/docker"
+          - "PROJ_REPO_NAME=arches-he-sysref-funcs"
+          - "DOCKER_PATH=./arches-he-sysref-funcs/.ac_arches_he_sysref_funcs/docker"
         context: ../..
-        dockerfile: ./arches_he_sysref_funcs/.ac_arches_he_sysref_funcs/Dockerfile
+        dockerfile: ./arches-he-sysref-funcs/.ac_arches_he_sysref_funcs/Dockerfile
+        target: dev
       command: run_arches
       volumes:
         - ../../arches:/web_root/arches
-        - ../../arches_he_sysref_funcs:/web_root/arches_he_sysref_funcs
+        - ../../arches-he-sysref-funcs:/web_root/arches_he_sysref_funcs
         - ./docker:/web_root/docker
         - ../../arches_he_sysref_funcs-package:/web_root/arches_he_sysref_funcs_package
         - ../../arches_he_sysref_funcs-data:/web_root/arches_he_sysref_funcs_data
@@ -29,11 +31,11 @@ services:
     #  profiles:
     #    - livereload
     #  container_name: archeshesysreffuncs-bash
-    #  image: he/arches_he_sysref_funcs:dev_build
+    #  image: he/arches_he_sysref_funcs-99694:dev_build
     #  command: ["bash"]
     #  volumes:
     #    - ../../arches:/web_root/arches
-    #    - ../../arches_he_sysref_funcs:/web_root/arches_he_sysref_funcs
+    #    - ../../arches-he-sysref-funcs:/web_root/arches_he_sysref_funcs
     #    - ./docker:/web_root/docker
     #    - ../../arches_he_sysref_funcs-package:/web_root/arches_he_sysref_funcs_package
     #    - ../../arches_he_sysref_funcs-data:/web_root/arches_he_sysref_funcs_data
@@ -42,49 +44,49 @@ services:
     #  ports:
     #    - 35729:35729      
     #  depends_on:
-    #      - archeshesysreffuncs
+    #      - arches-he-sysref-funcs-99694
     #  stdin_open: true
     #  tty: true
 
-    archeshesysreffuncs-livereload:
+    arches-he-sysref-funcs-99694-livereload:
       profiles:
         - livereload
-      container_name: archeshesysreffuncs-livereload
-      image: he/arches_he_sysref_funcs:dev_build
+      container_name: arches-he-sysref-funcs-99694-livereload
+      image: he/arches_he_sysref_funcs-99694:dev_build
       command: run_livereload
       volumes:
         - ../../arches:/web_root/arches
-        - ../../arches_he_sysref_funcs:/web_root/arches_he_sysref_funcs
+        - ../../arches-he-sysref-funcs:/web_root/arches_he_sysref_funcs
       env_file:
         - ./docker/env_file.env
       ports:
         - 35729:35729      
       depends_on:
-          - archeshesysreffuncs
+          - arches-he-sysref-funcs-99694
       stdin_open: true
       tty: true
     
-    archeshesysreffuncs-webpack:
-      container_name: archeshesysreffuncs-webpack
-      image: he/arches_he_sysref_funcs:dev_build
+    arches-he-sysref-funcs-99694-webpack:
+      container_name: arches-he-sysref-funcs-99694-webpack
+      image: he/arches_he_sysref_funcs-99694:dev_build
       command: run_webpack
       volumes:
         - ../../arches:/web_root/arches
-        - ../../arches_he_sysref_funcs:/web_root/arches_he_sysref_funcs
+        - ../../arches-he-sysref-funcs:/web_root/arches_he_sysref_funcs
       env_file:
         - ./docker/env_file.env
       ports:
         - 8028:8021
       depends_on:
-          - archeshesysreffuncs
+          - arches-he-sysref-funcs-99694
       stdin_open: true
       tty: true
 
 networks:
   default:
     external: true
-    name: archeshesysreffuncs-network
+    name: arches-he-sysref-funcs-99694-network
 
 volumes:
-    arches-log:
-    arches-static:
+    arches-log-99694:
+    arches-static-99694:
