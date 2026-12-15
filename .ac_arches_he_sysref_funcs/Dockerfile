@@ -1,13 +1,15 @@
-FROM python:3.11.8
+FROM python:3.11.8 AS base
 USER root
 
 ## Build Args
 ARG PROJ_NAME=project
+ARG PROJ_REPO_NAME=arches-he-sysref-funcs
 ARG ARCHES_PATH=./arches
 ARG DOCKER_PATH=./docker
 
 ## Setting default environment variables
 ENV ARCHES_PROJECT=$PROJ_NAME
+ENV ARCHES_PROJECT_REPO_DIRECTORY=$PROJ_REPO_NAME
 ENV WEB_ROOT=/web_root
 ENV APP_ROOT=${WEB_ROOT}/${ARCHES_PROJECT}
 ENV PKG_ROOT=${APP_ROOT}_package
@@ -16,7 +18,7 @@ ENV DATA_ROOT=${APP_ROOT}_data
 ENV ARCHES_ROOT=${WEB_ROOT}/arches
 ENV WHEELS=/wheels
 ENV PYTHONUNBUFFERED=1
-ENV NODE_VERSION 20.14.0
+ENV NODE_VERSION 26.14.0
 
 RUN apt-get update && apt-get install -y make software-properties-common
 
@@ -76,17 +78,8 @@ RUN rm -rf /root/.cache/pip/*
 # FIXME: ADD from github repository instead?
 COPY $ARCHES_PATH ${ARCHES_ROOT}
 RUN chmod +x ${ARCHES_ROOT}/arches/install/arches_admin.py
-RUN pip install --upgrade pip setuptools wheel
-
-# Install project
-COPY ./${PROJ_NAME} ${APP_ROOT}
-WORKDIR ${APP_ROOT}
-RUN pip install -e '.[dev]'
-
-# From here, run commands from ARCHES_ROOT
 WORKDIR ${ARCHES_ROOT}
-
-
+RUN pip install --upgrade pip setuptools wheel
 RUN pip install -e '.[dev]'
 RUN pre-commit install
 
@@ -113,3 +106,18 @@ CMD ["run_arches"]
 
 # Expose port 8000
 EXPOSE 8000
+
+# Dev stage installs the project package and then reinstalls local Arches so
+# the checked-out Arches source takes precedence over the package dependency.
+FROM base AS dev
+
+ARG PROJ_NAME=project
+ARG PROJ_REPO_NAME=arches-he-sysref-funcs
+
+COPY ${PROJ_REPO_NAME}/ ${WEB_ROOT}/${PROJ_NAME}/
+RUN pip install -e ${WEB_ROOT}/${PROJ_NAME}
+
+WORKDIR ${ARCHES_ROOT}
+RUN pip install -e '.[dev]'
+
+WORKDIR ${WEB_ROOT}

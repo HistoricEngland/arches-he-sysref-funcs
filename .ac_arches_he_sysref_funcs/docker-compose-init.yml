@@ -1,14 +1,16 @@
 
 services:
-    archeshesysreffuncs:
-      container_name: archeshesysreffuncs
-      image: he/arches_he_sysref_funcs:dev_build
+    arches-he-sysref-funcs-99694:
+      container_name: arches-he-sysref-funcs-99694
+      image: he/arches_he_sysref_funcs-99694:base
       build:
         args:
           - "PROJ_NAME=arches_he_sysref_funcs"
-          - "DOCKER_PATH=./arches_he_sysref_funcs/.ac_arches_he_sysref_funcs/docker"
+          - "PROJ_REPO_NAME=arches-he-sysref-funcs"
+          - "DOCKER_PATH=./arches-he-sysref-funcs/.ac_arches_he_sysref_funcs/docker"
         context: ../..
-        dockerfile: ./arches_he_sysref_funcs/.ac_arches_he_sysref_funcs/Dockerfile
+        dockerfile: ./arches-he-sysref-funcs/.ac_arches_he_sysref_funcs/Dockerfile
+        target: base
       command: create_project
       volumes:
         - ../..:/web_root

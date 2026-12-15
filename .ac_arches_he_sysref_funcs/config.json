@@ -1,7 +1,9 @@
 {
     "project_name": "arches_he_sysref_funcs",
-    "project_name_url_safe": "archeshesysreffuncs",
+    "project_name_url_safe": "arches-he-sysref-funcs",
+    "project_repo_directory": "arches-he-sysref-funcs",
+    "project_hash": "99694",
     "arches_version": "7.6",
     "arches_repo_organization": "archesproject",
-    "arches_repo_branch": "stable/7.6.22"
+    "arches_repo_branch": "stable/7.6.28"
 }
