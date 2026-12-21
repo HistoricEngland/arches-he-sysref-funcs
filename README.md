@@ -2,12 +2,15 @@
 
 A small Arches extension app providing additional system reference functions for Arches-based projects. Designed for easy integration with Arches projects (Historic England context).
 
+## Functions Provided
+
+- **Generate Unique References**: ensures each resource has a unique, sequentially generated Primary Reference Number (PRN) and a valid Resource ID (UUID). See [functions/README.md](arches_he_sysref_funcs/functions/README.md) for configuration details.
+- **Generate ResourceID** (Populate ResourceID, added in 1.1.0): ensures each resource's reference nodegroup contains a valid Resource ID (UUID), populating it from the resource instance ID if missing or invalid.
+
 ## Requirements
 
-
-- Python 3.10+ (Check the Arches python requirements and match your Python version))
-- Arches 7.6 (at least 7.6.28)
-
+- Python 3.10+ (check the Arches Python requirements and match your Python version)
+- Arches 7.6.28+
 
 Some elements of this app are designed to work with Historic England's specific data model and may not be suitable for other projects without modification.
 
@@ -18,17 +21,17 @@ For development purposes, you can treat this app as a standard Arches project. E
 - **For development (standard):**
 
   ```bash
-  pip install -e '/path/to/arches_he_sysref_funcs[dev]'
+  pip install -e '/path/to/arches-he-sysref-funcs[dev]'
   ```
 
   This installs the app in editable mode, allowing you to make changes and see them reflected immediately without needing to reinstall.
 
 - **For development using included arches-container configuration:**
   
-  Please ensure that you clone the arches-he-sysref-funcs repository into a directory that uses underscores instead of hyphens, as the arches-containers configuration expects this format. For example, clone it to `arches_he_sysref_funcs`.
+  Clone the repository into your workspace using its default (hyphenated) directory name, `arches-he-sysref-funcs`, as the arches-containers configuration (arches-containers 1.1.2+) expects this format. If you previously cloned it into `arches_he_sysref_funcs`, rename the directory.
 
   ```bash
-  git clone https://github.com/HistoricEngland/arches-he-sysref-funcs.git arches_he_sysref_funcs
+  git clone https://github.com/HistoricEngland/arches-he-sysref-funcs.git
   ```
 
   This repository includes an `arches-containers` project configuration, so you can import, activate, and start the system as follows:
@@ -38,13 +41,13 @@ For development purposes, you can treat this app as a standard Arches project. E
   3. Import the arches-container project configuration:
 
      ```bash
-     act import -p arches_he_sysref_funcs
+     act import -p arches-he-sysref-funcs
      ```
 
   4. Activate the project:
 
      ```bash
-     act activate -p arches_he_sysref_funcs
+     act activate -p arches-he-sysref-funcs
      ```
 
   5. Start the system:
@@ -53,7 +56,7 @@ For development purposes, you can treat this app as a standard Arches project. E
      act up
      ```
 
-  6. Once setup and webpack builds are complete, open a browser and navigate to `http://localhost:8002` or use `act view` in a termainal to open the project in your default browser.
+  6. Once setup and webpack builds are complete, open a browser and navigate to `http://localhost:8002` or use `act view` in a terminal to open the project in your default browser.
 
   For more details, see the [arches-containers documentation](../arches-containers/readme.md).
 
@@ -85,7 +88,7 @@ Add the following to the appropriate locations:
 ```python
 DATATYPE_LOCATIONS.append("arches_he_sysref_funcs.datatypes")
 FUNCTION_LOCATIONS.append("arches_he_sysref_funcs.functions")
-SEARCH_COMPONENT_LOCATIONS.append("arches_he_sysref_funcs.search.components")
+SEARCH_COMPONENT_LOCATIONS.append("arches_he_sysref_funcs.search_components")
 ```
 
 Add to `INSTALLED_APPS` and `ARCHES_APPLICATIONS`:
@@ -120,8 +123,9 @@ Run the following command to apply any database migrations required by this app:
 python manage.py migrate
 ```
 
+> When upgrading from an earlier version (e.g. 1.0.x to 1.1.0), re-run this command to register any newly added functions.
 
-## 5. Install and Build Front-End Dependencies
+### 5. Install and Build Front-End Dependencies
 
 From the directory containing your `your_project/package.json`:
 
@@ -132,7 +136,7 @@ npm install
 npm run build_development
 ```
 
-## 6. Start Your Arches Project
+### 6. Start Your Arches Project
 
 ```bash
 python manage.py runserver
