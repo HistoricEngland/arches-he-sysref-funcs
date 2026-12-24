@@ -1,4 +1,3 @@
-recursive-include arches_he_sysref_funcs
 include README.md
 include LICENSE
 exclude manage.py
